@@ -44,6 +44,7 @@ directory.
 
 ### Set up devkitPro
 From https://sourceforge.net/projects/devkitpro/files/Automated%20Installer/
+
 Get devkitARMupdate.pl and put it in the directory.
 
 Make it executable:
@@ -60,14 +61,11 @@ export DEVKITPRO="${HOME}/devkitPro"
 export DEVKITARM="${DEVKITPRO}/devkitARM"
 ```
 
-Make it executable (Whatever you named it.):
-`chmod a+x activate.sh`
-
 "Source" it (This pulls the environment variables in to your environment):
 `source activate.sh`
 
 Now you have a working 3DS dev environment.  You can activate it at any time by
-running that script.
+sourcing that script.
  
 
 ### Get rsfgen.py, extractcci.sh and makecia.sh
@@ -80,6 +78,7 @@ Make extractcco.sh and makecia.sh executable:
 
 ### Get/Build Brahma2
 Go to https://github.com/delebile/Brahma2 and download the ZIP and extract it.
+
 Go to https://github.com/Myriachan/libkhax/tree/master and download the ZIP,
 then extract the files within libkhax-master in to
 Brahma2-master/source/libkhax.
