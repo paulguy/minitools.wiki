@@ -219,7 +219,7 @@ Change in to the directory where you put the decrypted file
 `cd "Name of Game"`
 
 Run extractcci.sh on it:
-`../extractcci.sh "Name of Game.cxi"`
+`../extractcci.sh "Name of Game.cci"`
 
 This will take a while, just wait for it to complete.
 
