@@ -185,9 +185,10 @@ cd "Name of Game"
 
 Copy the files for the games you want to decrypt from your SD card.  They're
 generally kept in: (You'll only need the .app files)
-`/Nintendo 3DS/<unique key>/<some other key>/title/00040000/<game id>/content`.
+`/Nintendo 3DS/<unique id>/<some other id>/title/00040000/<game id>/content`.
 
-The unique key is printed in the SD Padgen screen.
+The unique id is printed in the SD Padgen screen.  The some other id doesn't
+matter since it'll be the only directory there.
 
 Copy the matching xorpads from `/Decrypt9` on the SD card to the same directory
 as you put the .app files.
