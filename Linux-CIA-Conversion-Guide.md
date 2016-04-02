@@ -19,7 +19,7 @@
 4. Determine NCCH files from eShop .app.out files
 5. Build CIA file from an extracted CCI
 6. Build CIA file from .app.out files
-7. Optional: Decrypt and unpack an eShop's RomFS ane ExeFS
+7. Optional: Decrypt and unpack an eShop's RomFS and ExeFS
 
 ### Appendix
 A. padxorer
@@ -275,7 +275,7 @@ With the same substitutions as the Download Play example above.
 Once this is complete, you should have a working CIA file.
 
 
-## Optional: Decrypt and unpack an eShop's RomFS ane ExeFS
+## Optional: Decrypt and unpack an eShop's RomFS and ExeFS
 This isn't very useful for anything other than picking apart game files or
 helping with making mods for use with HANS.  You'll just need Decrypt9WIP and
 ctrtool.
