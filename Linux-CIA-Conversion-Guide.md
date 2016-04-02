@@ -1,4 +1,4 @@
-# [Linux] CIA Conversion Guide
+# Linux CIA Conversion Guide
 
 ## Overview
 
@@ -19,6 +19,7 @@
 4. Determine NCCH files from eShop .app.out files
 5. Build CIA file from an extracted CCI
 6. Build CIA file from .app.out files
+7. Optional: Decrypt and unpack an eShop's RomFS ane ExeFS
 
 ### Appendix
 A. padxorer
@@ -272,6 +273,40 @@ If your game doesn't contain a Download Play "Child, hte command would be this:
 With the same substitutions as the Download Play example above.
 
 Once this is complete, you should have a working CIA file.
+
+
+## Optional: Decrypt and unpack an eShop's RomFS ane ExeFS
+This isn't very useful for anything other than picking apart game files or
+helping with making mods for use with HANS.  You'll just need Decrypt9WIP and
+ctrtool.
+
+Take the CIA you created in the previous section and drop it in the D9Game
+directory on the SD card, run Decrypt9WIP and use the
+Game Decryptor Options -> CIA Decryptor (deep) option.  You'll probably need
+slot0x25KeyX.bin on your SD card root, and you might need to run through the
+SysNAND or EmuNAND Options (Depending on which NAND the game is installed on.)
+-> Update SeedDB option to update the seeddb.bin if the game uses the new style
+encryption.
+
+The CIA file will be decrypted in-place.  Just copy the file back.  It can be
+split back apart in to it's constituent NCCH images.
+`../Project_CTR/ctrtool/ctrtool -x "Name of Game.cia" --contents "Name of Game"`
+
+You'll get 2 or 3 files named `Name of Game.<Content index>.<Content ID>`.  You
+want Content index 0000, which is the main application.  0001 is the Manual,
+0002 is the Download Play child and if there's a 0007 present, that's a System
+Update.
+
+To get the files out, use:
+```
+../Project_CTR/ctrtool/ctrtool -x --decompresscode --exheader="exheader.bin" \
+--plainrgn="plainrgn.bin" --exefsdir="exefs" --romfsdir="romfs" \
+"Name of Game.0000.<Content ID>"
+```
+
+That gives you enough to put it back together later and then reassemble it in to
+a CIA, but I'll leave that up to the reader to figure out.  This file and the
+scripts give enough information on how to do that.
 
 
 ## Appendix
