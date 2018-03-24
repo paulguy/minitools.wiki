@@ -265,7 +265,7 @@ Where AAAAAAAA is the file containing the Application, BBBBBBBB is the file
 containing the Manual and CCCCCCCC is the file containing the Download Play
 "Child".
 
-If your game doesn't contain a Download Play "Child, hte command would be this:
+If your game doesn't contain a Download Play "Child", the command would be this:
 ```
 ../Project_CTR/makerom/makerom -f cia -content "AAAAAAAA.app.out:0" \
 -content "BBBBBBBB.app.out:1" -o "Name of Game.cia"
